@@ -1,0 +1,16 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}Edit: {{ title }}{% endblock %}
+
+{% block body %}
+  <h2>Edit: {{ title }}</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <textarea class="form-control" name="content" rows="16">{{ content }}</textarea>
+    </div>
+    <button class="btn btn-success" type="submit">Save changes</button>
+    <a class="btn btn-secondary" href="{% url 'entry' title=title %}">Cancel</a>
+  </form>
+{% endblock %}
